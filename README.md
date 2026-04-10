@@ -1,61 +1,66 @@
-# Human Machine Display with TESAIoT Dev Kit
+# EP07 - Final SensorHub Dashboard
 
-Code examples for the `Interactive with TESAIoT Dev Kit` section of the course. This repository is organized by episode branch so learners can focus on one runnable project at a time without splitting the material into many repositories.
+ตัวอย่างสรุปสำหรับ `Sensor Hub (HMI)` บน `TESAIoT Dev Kit` ที่รันทุกอย่างบน `CM55` และแสดงผลด้วย `LVGL 9.2` ในโครง `Header + Tabs + Content + Footer`
 
-## Repository Layout
+## Outcome
 
-- `main`: index branch for course navigation, branch map, and clone instructions
-- `ep01-dps368-monitor`: DPS368 pressure and temperature monitor
-- `ep02-bmi270-motion-visual`: BMI270 motion monitor with bars and trend view
-- `ep03-sht40-indicator`: SHT4x temperature and humidity indicator UI
-- `ep04-bmm350-compass`: BMM350 compass with heading and calibration flow
-- `ep05-bmi270-radar-view`: BMI270 radar-style motion visualization
-- `ep06-digital-mic-probe`: digital microphone stereo level monitor
-- `ep07-sensorhub-final`: final multi-page SensorHub dashboard
+- อ่านค่า sensor onboard ได้พร้อมกัน
+- แสดงผลแบบเหมาะกับ sensor แต่ละชนิด
+- สลับหน้าได้ด้วย top tabs
+- มีระบบ `Compass Calibration` แบบ manual พร้อม progress overlay
+- มี serial log จุดสำคัญสำหรับ debug/สอน
 
-## Learning Path
+## สิ่งที่แสดงบนหน้าจอ
 
-| Episode | Branch | Focus |
-| --- | --- | --- |
-| EP01 | `ep01-dps368-monitor` | DPS368 labels, periodic sensor update, serial status |
-| EP02 | `ep02-bmi270-motion-visual` | accel/gyro cards, bars, trend chart, motion alert |
-| EP03 | `ep03-sht40-indicator` | humidity and temperature bars with comfort zone |
-| EP04 | `ep04-bmm350-compass` | compass dial, XYZ axis, calibration overlay |
-| EP05 | `ep05-bmi270-radar-view` | radar scope, direction, intensity rings |
-| EP06 | `ep06-digital-mic-probe` | stereo mic levels, peak hold, balance meter |
-| EP07 | `ep07-sensorhub-final` | final integrated dashboard with tabs |
+- `Home` : สรุปสถานะทุกโดเมน (Env/Motion/Compass/Audio)
+- `Env` : DPS368 + SHT4x (pressure, temperature, humidity)
+- `Motion` : BMI270 (motion scope + intensity ring)
+- `Compass` : BMM350 (heading + XYZ axis + calibration popup)
+- `Audio` : Digital PDM mic stereo (L/R UI level + balance)
 
-## Clone a Specific Episode
+## โครงสร้างโค้ดที่ใช้จริง
 
-Clone only the branch you need:
+- `proj_cm55/main.c` : init board, display/touch, sensor bus, start presenter/logger
+- `proj_cm55/app_ui/sensorhub/*` : main UI + tab navigation + calibration overlay
+- `proj_cm55/app_sensor/dps368/*` : pressure/temperature reader
+- `proj_cm55/app_sensor/sht4x/*` : humidity/temperature reader
+- `proj_cm55/app_sensor/bmi270/*` : motion reader
+- `proj_cm55/app_sensor/bmm350/*` : compass reader + calibration backend
+- `proj_cm55/app_audio/pdm/*` : stereo mic capture + log/metrics
+- `proj_cm55/app_ui/mic/mic_presenter.*` : shared latest-sample interface สำหรับ Audio tab
 
-```bash
-git clone --branch ep01-dps368-monitor --single-branch https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples.git
-```
+## Build และ Program
 
-Or clone once and switch branches:
+ที่โฟลเดอร์ `proj_cm55`
 
 ```bash
-git clone https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples.git
-cd human-machine-display-tesaiot-dev-kit-interactive-examples
-git switch ep07-sensorhub-final
-```
-
-## Build Flow
-
-Each episode branch keeps the original embedded project at the repository root. In most branches, the CM55 build flow is:
-
-```bash
-cd proj_cm55
 make getlibs
 make build_proj TOOLCHAIN=GCC_ARM CONFIG=Debug
 make program TOOLCHAIN=GCC_ARM CONFIG=Debug
 ```
 
-Check the branch `README.md` for branch-specific notes, expected serial logs, and troubleshooting details.
+## วิธีทดสอบเร็ว (Workshop)
 
-## Notes
+1. เปิดบอร์ดและดู log init ของ sensor ทั้งหมด
+2. สลับ tab `Home/Env/Motion/Compass/Audio`
+3. ที่ `Compass` กด `Calibrate` แล้วหมุนบอร์ดตามคำแนะนำจน progress เต็ม
+4. ที่ `Audio` พูดใกล้ไมค์และดูค่า L/R + balance เปลี่ยนแบบ realtime
 
-- This repository publishes code examples only.
-- The full teaching outline and lesson planning remain in the internal training workspace.
-- This repository covers `Interactive with TESAIoT Dev Kit`, not the separate `HMI Menu & Setting` section.
+## Serial Log หลักที่ควรเห็น
+
+- `[EP07][HUB] INIT page=Home`
+- `[EP07][DPS368] INIT_OK`
+- `[EP07][SHT4X] INIT_OK`
+- `[EP07][BMI270] INIT_OK`
+- `[EP07][BMM350] INIT_OK`
+- `[EP07][BMM350] AUTO_CAL_START` หรือ `[EP07][BMM350] MANUAL_CAL_START`
+- `[EP07][MIC] INIT_OK ...`
+- `[EP07][MIC] LOGGER_START ...`
+
+## เอกสารเพิ่มเติม
+
+- `docs/using_the_code_example.md`
+- `docs/design_and_implementation.md`
+- `docs/SYSTEM_OVERVIEW_AND_FLOW_TH.md`
+- `docs/TROUBLESHOOTING_TH.md`
+- `docs/REFERENCES_TH.md`
