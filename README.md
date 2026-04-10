@@ -20,17 +20,27 @@ Code examples for the `Interactive with TESAIoT Dev Kit` section of the course. 
 - `ep06-digital-mic-probe`: digital microphone stereo level monitor
 - `ep07-sensorhub-final`: final multi-page SensorHub dashboard
 
+## Quick Links
+
+- [EP01: DPS368 Monitor](https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples/tree/ep01-dps368-monitor)
+- [EP02: BMI270 Motion Visual](https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples/tree/ep02-bmi270-motion-visual)
+- [EP03: SHT40 Indicator](https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples/tree/ep03-sht40-indicator)
+- [EP04: BMM350 Compass](https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples/tree/ep04-bmm350-compass)
+- [EP05: BMI270 Radar View](https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples/tree/ep05-bmi270-radar-view)
+- [EP06: Digital Mic Probe](https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples/tree/ep06-digital-mic-probe)
+- [EP07: SensorHub Final](https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples/tree/ep07-sensorhub-final)
+
 ## Learning Path
 
-| Episode | Branch | Focus |
-| --- | --- | --- |
-| EP01 | `ep01-dps368-monitor` | DPS368 labels, periodic sensor update, serial status |
-| EP02 | `ep02-bmi270-motion-visual` | accel/gyro cards, bars, trend chart, motion alert |
-| EP03 | `ep03-sht40-indicator` | humidity and temperature bars with comfort zone |
-| EP04 | `ep04-bmm350-compass` | compass dial, XYZ axis, calibration overlay |
-| EP05 | `ep05-bmi270-radar-view` | radar scope, direction, intensity rings |
-| EP06 | `ep06-digital-mic-probe` | stereo mic levels, peak hold, balance meter |
-| EP07 | `ep07-sensorhub-final` | final integrated dashboard with tabs |
+| Episode | Branch | Open | Focus |
+| --- | --- | --- | --- |
+| EP01 | `ep01-dps368-monitor` | [Open EP01](https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples/tree/ep01-dps368-monitor) | DPS368 labels, periodic sensor update, serial status |
+| EP02 | `ep02-bmi270-motion-visual` | [Open EP02](https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples/tree/ep02-bmi270-motion-visual) | accel/gyro cards, bars, trend chart, motion alert |
+| EP03 | `ep03-sht40-indicator` | [Open EP03](https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples/tree/ep03-sht40-indicator) | humidity and temperature bars with comfort zone |
+| EP04 | `ep04-bmm350-compass` | [Open EP04](https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples/tree/ep04-bmm350-compass) | compass dial, XYZ axis, calibration overlay |
+| EP05 | `ep05-bmi270-radar-view` | [Open EP05](https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples/tree/ep05-bmi270-radar-view) | radar scope, direction, intensity rings |
+| EP06 | `ep06-digital-mic-probe` | [Open EP06](https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples/tree/ep06-digital-mic-probe) | stereo mic levels, peak hold, balance meter |
+| EP07 | `ep07-sensorhub-final` | [Open EP07](https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples/tree/ep07-sensorhub-final) | final integrated dashboard with tabs |
 
 ## Clone a Specific Episode
 
