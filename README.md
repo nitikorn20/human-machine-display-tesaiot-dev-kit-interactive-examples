@@ -1,61 +1,68 @@
-# Human Machine Display with TESAIoT Dev Kit
+# BMI270 Motion Radar View
 
-Code examples for the `Interactive with TESAIoT Dev Kit` section of the course. This repository is organized by episode branch so learners can focus on one runnable project at a time without splitting the material into many repositories.
+Workshop นี้สาธิตการอ่าน `BMI270` (Accelerometer + Gyroscope) แล้วแปลงเป็นภาพแบบ Motion Scope + Motion Intensity Rings ด้วย `LVGL 9.2` บน `CM55`
 
-## Repository Layout
+## วัตถุประสงค์
 
-- `main`: index branch for course navigation, branch map, and clone instructions
-- `ep01-dps368-monitor`: DPS368 pressure and temperature monitor
-- `ep02-bmi270-motion-visual`: BMI270 motion monitor with bars and trend view
-- `ep03-sht40-indicator`: SHT4x temperature and humidity indicator UI
-- `ep04-bmm350-compass`: BMM350 compass with heading and calibration flow
-- `ep05-bmi270-radar-view`: BMI270 radar-style motion visualization
-- `ep06-digital-mic-probe`: digital microphone stereo level monitor
-- `ep07-sensorhub-final`: final multi-page SensorHub dashboard
+- อ่านค่า `acc/gyro` จาก BMI270 ได้จริงบนบอร์ด
+- ใช้ baseline ตอนเริ่มต้นเพื่อลดผลกระทบจาก noise ตอนบอร์ดนิ่ง
+- คำนวณ `motion angle` (อ้างอิงแกนบอร์ด X/Y) เพื่อแสดงทิศการเคลื่อนไหว
+- แสดงความแรงการเคลื่อนไหวด้วย Dual Rings (`A%` และ `G%`)
+- มีสถานะและ log สำคัญสำหรับ debug (`INIT_OK`, `BASELINE_READY`, `SAMPLE`, `READ_FAIL`)
 
-## Learning Path
+## สิ่งที่ผู้เรียนจะได้
 
-| Episode | Branch | Focus |
-| --- | --- | --- |
-| EP01 | `ep01-dps368-monitor` | DPS368 labels, periodic sensor update, serial status |
-| EP02 | `ep02-bmi270-motion-visual` | accel/gyro cards, bars, trend chart, motion alert |
-| EP03 | `ep03-sht40-indicator` | humidity and temperature bars with comfort zone |
-| EP04 | `ep04-bmm350-compass` | compass dial, XYZ axis, calibration overlay |
-| EP05 | `ep05-bmi270-radar-view` | radar scope, direction, intensity rings |
-| EP06 | `ep06-digital-mic-probe` | stereo mic levels, peak hold, balance meter |
-| EP07 | `ep07-sensorhub-final` | final integrated dashboard with tabs |
+- เข้าใจ flow `Sensor -> Reader -> Presenter -> View`
+- เห็นตัวอย่างการแยก logic กับ UI อย่างเป็นระเบียบ
+- รู้จุดปรับความลื่นของ UI และความถี่ log
 
-## Clone a Specific Episode
+## โครงสร้างไฟล์ที่ใช้จริง
 
-Clone only the branch you need:
+- `proj_cm55/main.c`
+- `proj_cm55/app_sensor/bmi270/bmi270_config.h`
+- `proj_cm55/app_sensor/bmi270/bmi270_driver.c`
+- `proj_cm55/app_sensor/bmi270/bmi270_reader.c`
+- `proj_cm55/app_ui/radar/radar_presenter.c`
+- `proj_cm55/app_ui/radar/radar_view.c`
+- `proj_cm55/Makefile`
 
-```bash
-git clone --branch ep01-dps368-monitor --single-branch https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples.git
-```
+## Build และ Program
 
-Or clone once and switch branches:
+ที่โฟลเดอร์ `proj_cm55`
 
 ```bash
-git clone https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples.git
-cd human-machine-display-tesaiot-dev-kit-interactive-examples
-git switch ep07-sensorhub-final
-```
-
-## Build Flow
-
-Each episode branch keeps the original embedded project at the repository root. In most branches, the CM55 build flow is:
-
-```bash
-cd proj_cm55
 make getlibs
 make build_proj TOOLCHAIN=GCC_ARM CONFIG=Debug
 make program TOOLCHAIN=GCC_ARM CONFIG=Debug
 ```
 
-Check the branch `README.md` for branch-specific notes, expected serial logs, and troubleshooting details.
+## จุดสังเกตผลลัพธ์บนจอ
 
-## Notes
+- มี `Motion Scope` ทางซ้าย และ `Motion Intensity Rings` ทางขวา
+- ตอน `STILL` จะซ่อนเข็ม motion และขึ้น `Motion Angle: -- (still)`
+- ตอนขยับบอร์ด เข็มจะปรากฏและหมุนตามทิศการเคลื่อนไหว
+- ค่า `Delta Acc XY` และ `|Delta Gyro Z|` อัปเดตตามการเคลื่อนไหวจริง
+- สถานะล่างสุดเป็น `Sensor: ready` เมื่อระบบพร้อม
 
-- This repository publishes code examples only.
-- The full teaching outline and lesson planning remain in the internal training workspace.
-- This repository covers `Interactive with TESAIoT Dev Kit`, not the separate `HMI Menu & Setting` section.
+## Serial Log ที่ควรเห็น
+
+- `[EP05][BMI270] INIT_OK addr=...`
+- `[EP05][RADAR] BASELINE_READY acc=(...) gyr_z=...`
+- `[EP05][RADAR] SAMPLE angle=... dacc_xy=... dgyr_z=...`
+- กรณีอ่านไม่สำเร็จ: `[EP05][RADAR] READ_FAIL rslt=...`
+
+## จุดที่ปรับบ่อย
+
+ไฟล์ `proj_cm55/app_sensor/bmi270/bmi270_config.h`
+
+- `BMI270_SAMPLE_PERIOD_MS`: คาบเวลาอ่านเซนเซอร์
+- `BMI270_UI_UPDATE_DIV`: ความถี่การอัปเดต UI
+- `BMI270_SAMPLE_LOG_INTERVAL`: ความถี่การพิมพ์ log
+
+## เอกสารประกอบ
+
+- `docs/using_the_code_example.md`
+- `docs/design_and_implementation.md`
+- `docs/SYSTEM_OVERVIEW_AND_FLOW_TH.md`
+- `docs/TROUBLESHOOTING_TH.md`
+- `docs/REFERENCES_TH.md`
