@@ -2,6 +2,13 @@
 
 Code examples for the `Interactive with TESAIoT Dev Kit` section of the course. This repository is organized by episode branch so learners can focus on one runnable project at a time without splitting the material into many repositories.
 
+## Branch Policy
+
+- `main` is an index branch only. It is used for navigation, branch mapping, and clone instructions.
+- `ep01` to `ep07` are lesson branches. Each branch is a standalone snapshot for one episode.
+- These episode branches are not intended to be merged back into `main`.
+- GitHub may show `Compare & pull request` suggestions for recent branch pushes. In this repository, those suggestions can be ignored.
+
 ## Repository Layout
 
 - `main`: index branch for course navigation, branch map, and clone instructions
