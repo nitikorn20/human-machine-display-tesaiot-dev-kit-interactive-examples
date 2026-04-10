@@ -151,6 +151,9 @@ LINKER_SCRIPT=
 
 # Custom pre-build commands to run.
 PREBUILD=
+PREBUILD=bash ./tools/bmm350_fix_wrapper.bash \
+  "$(SEARCH_sensor-orientation-bmm350)/COMPONENT_BMM350_I3C/bmm350_fix.bash" \
+  "$(SEARCH_BMM350_SensorAPI)/bmm350.c"
 # Custom post-build commands to run.
 POSTBUILD=
 
