@@ -1,61 +1,59 @@
-# Human Machine Display with TESAIoT Dev Kit
+# EP01 - DPS368 Monitor
 
-Code examples for the `Interactive with TESAIoT Dev Kit` section of the course. This repository is organized by episode branch so learners can focus on one runnable project at a time without splitting the material into many repositories.
+ตัวอย่าง SensorHub สำหรับอ่าน `DPS368` (Pressure + Temperature) ผ่าน `I2C` บน `CM55` และแสดงผลบนจอ 4.3 นิ้วด้วย `LVGL 9.2`
 
-## Repository Layout
+## Outcome
 
-- `main`: index branch for course navigation, branch map, and clone instructions
-- `ep01-dps368-monitor`: DPS368 pressure and temperature monitor
-- `ep02-bmi270-motion-visual`: BMI270 motion monitor with bars and trend view
-- `ep03-sht40-indicator`: SHT4x temperature and humidity indicator UI
-- `ep04-bmm350-compass`: BMM350 compass with heading and calibration flow
-- `ep05-bmi270-radar-view`: BMI270 radar-style motion visualization
-- `ep06-digital-mic-probe`: digital microphone stereo level monitor
-- `ep07-sensorhub-final`: final multi-page SensorHub dashboard
+- อ่านค่า `Pressure (hPa)` และ `Temperature (C)` จาก DPS368 ได้จริง
+- แสดงค่าบน HMI แบบ periodic update
+- แสดงจำนวน sample และสถานะ sensor (`Sensor: ...`)
+- มี serial log สำหรับ `INIT_OK`, `SAMPLE`, `READ_FAIL`
 
-## Learning Path
+## โครงสร้างไฟล์ที่ใช้จริง
 
-| Episode | Branch | Focus |
-| --- | --- | --- |
-| EP01 | `ep01-dps368-monitor` | DPS368 labels, periodic sensor update, serial status |
-| EP02 | `ep02-bmi270-motion-visual` | accel/gyro cards, bars, trend chart, motion alert |
-| EP03 | `ep03-sht40-indicator` | humidity and temperature bars with comfort zone |
-| EP04 | `ep04-bmm350-compass` | compass dial, XYZ axis, calibration overlay |
-| EP05 | `ep05-bmi270-radar-view` | radar scope, direction, intensity rings |
-| EP06 | `ep06-digital-mic-probe` | stereo mic levels, peak hold, balance meter |
-| EP07 | `ep07-sensorhub-final` | final integrated dashboard with tabs |
+- `proj_cm55/main.c`
+- `proj_cm55/app_sensor/dps368/dps368_config.h`
+- `proj_cm55/app_sensor/dps368/dps368_driver.c`
+- `proj_cm55/app_sensor/dps368/dps368_reader.c`
+- `proj_cm55/app_ui/dps368/dps368_presenter.c`
+- `proj_cm55/app_ui/dps368/dps368_view.c`
+- `proj_cm55/Makefile`
 
-## Clone a Specific Episode
+## Build และ Run
 
-Clone only the branch you need:
+ที่โฟลเดอร์ `proj_cm55`
 
 ```bash
-git clone --branch ep01-dps368-monitor --single-branch https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples.git
-```
-
-Or clone once and switch branches:
-
-```bash
-git clone https://github.com/nitikorn20/human-machine-display-tesaiot-dev-kit-interactive-examples.git
-cd human-machine-display-tesaiot-dev-kit-interactive-examples
-git switch ep07-sensorhub-final
-```
-
-## Build Flow
-
-Each episode branch keeps the original embedded project at the repository root. In most branches, the CM55 build flow is:
-
-```bash
-cd proj_cm55
 make getlibs
 make build_proj TOOLCHAIN=GCC_ARM CONFIG=Debug
 make program TOOLCHAIN=GCC_ARM CONFIG=Debug
 ```
 
-Check the branch `README.md` for branch-specific notes, expected serial logs, and troubleshooting details.
+## วิธีใช้งาน
 
-## Notes
+1. บูตระบบและรอ `Sensor: ready`
+2. สังเกตค่า pressure/temperature บนจอ
+3. ตรวจ serial log ว่ามี `SAMPLE` ต่อเนื่อง
 
-- This repository publishes code examples only.
-- The full teaching outline and lesson planning remain in the internal training workspace.
-- This repository covers `Interactive with TESAIoT Dev Kit`, not the separate `HMI Menu & Setting` section.
+## Serial Log ที่ควรเห็น
+
+- `[EP01][DPS368] INIT_OK addr=...`
+- `[EP01][DPS368] SAMPLE pressure=... hPa temp=... C`
+- กรณีอ่านไม่สำเร็จ: `[EP01][DPS368] READ_FAIL rslt=...`
+
+## พารามิเตอร์ที่ปรับได้
+
+ไฟล์ `proj_cm55/app_sensor/dps368/dps368_config.h`
+
+- `DPS368_SAMPLE_PERIOD_MS` sample period (sensor read)
+- `DPS368_PRESSURE_RATE`, `DPS368_TEMPERATURE_RATE`
+- `DPS368_PRESSURE_OVERSAMPLE`, `DPS368_TEMPERATURE_OVERSAMPLE`
+- `DPS368_DATA_TIMEOUT_MS`, `DPS368_I2C_TIMEOUT_MS`
+
+## เอกสารเพิ่มเติม
+
+- `docs/using_the_code_example.md`
+- `docs/design_and_implementation.md`
+- `docs/SYSTEM_OVERVIEW_AND_FLOW_TH.md`
+- `docs/TROUBLESHOOTING_TH.md`
+- `docs/REFERENCES_TH.md`
